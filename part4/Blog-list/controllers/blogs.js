@@ -30,6 +30,7 @@ blogsRouter.post('/', async (request, response, next) => {
     const savedBlog = await blog.save()
     user.blogs=user.blogs.concat(savedBlog._id)
     await user.save()
+    await savedBlog.populate('user', { username: 1, name: 1, id: 1 })
     response.status(201).json(savedBlog)
   } catch (error) {
     next(error) 
@@ -87,7 +88,7 @@ blogsRouter.put('/:id', async (request, response, next) => {
       request.params.id,
       blog,
       { returnDocument: 'after', runValidators: true, context: 'query' }
-    )
+    ).populate('user', { username: 1, name: 1 })
 
     if (updatedBlog) {
       response.json(updatedBlog)

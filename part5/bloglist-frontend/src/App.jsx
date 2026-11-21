@@ -154,7 +154,7 @@ const App = () => {
             <div className='blogs-section'>
               <h2>blogs</h2>
               {sortedBlogs.map(blog =>
-                <Blog key={blog.id} blog={blog} deleteBlog={deleteBlog} handleLike={() => handleLikeOf(blog.id)} />)}
+                <Blog key={blog.id} blog={blog} deleteBlog={deleteBlog} handleLike={() => handleLikeOf(blog.id)} user={user}/>)}
             </div>
           </div>
 
