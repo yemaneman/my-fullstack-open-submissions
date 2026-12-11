@@ -1,8 +1,11 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { Box,OutlinedInput, Button,FormControl,Typography,InputLabel  } from '@mui/material'
 const BlogForm = ({ createBlog }) => {
   const [title, setTitle] = useState('')
   const [author, setAuthor] = useState('')
   const [url, setUrl] = useState('')
+  const navigate = useNavigate()
   const addBlog=(event) => {
 
     event.preventDefault()
@@ -15,50 +18,81 @@ const BlogForm = ({ createBlog }) => {
     setTitle('')
     setAuthor('')
     setUrl('')
+    navigate('/blogs')
   }
   return(
-    <div className='form-card'>
-      <h2>create new</h2>
-      <form onSubmit={addBlog}>
-        <div className='form-group'>
-          <label>
-                title:
-            <input
-              type="text"
-              value={title}
-              placeholder='Write the title here'
-              name="Title"
-              onChange={({ target }) => setTitle(target.value)}
-            />
-          </label>
-        </div>
-        <div className='form-group'>
-          <label>
-                author:
-            <input
-              type="text"
-              value={author}
-              name="Author"
-              placeholder='Write the author here'
-              onChange={({ target }) => setAuthor(target.value)}
-            />
-          </label>
-        </div>
-        <div className='form-group'>
-          <label>
-                url:
-            <input
-              type="text"
-              value={url}
-              placeholder='Write the url here'
-              name="Url"
-              onChange={({ target }) => setUrl(target.value)}
-            />
-          </label>
-        </div>
-        <button type="submit" className='btn-primary'>create</button>
-      </form>
-    </div>
+    <Box
+      component="form"
+      onSubmit={addBlog}
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'flex-start', // prevents children from stretching horizontally
+        gap: 2,
+        mt: 3,
+      }}
+    >
+      <Typography variant="h6" fontWeight="bold">
+        Create New Blog
+      </Typography>
+      <FormControl variant="standard" sx={{ width: '380px' }} margin="normal">
+        <InputLabel htmlFor="title" sx={{ ml: 0.5 }}>
+          Title
+        </InputLabel>
+        <OutlinedInput
+          id="title"
+          value={title}
+          onChange={({ target }) => setTitle(target.value)}
+          sx={{
+            borderRadius: '6px',
+            '& .MuiOutlinedInput-notchedOutline': {
+              borderRadius: '6px',
+            },
+          }}
+        />
+      </FormControl>
+      <FormControl variant="standard" sx={{ width: '380px' }} margin="normal">
+        <InputLabel htmlFor="author" sx={{ ml: 0.5 }}>
+          Author
+        </InputLabel>
+        <OutlinedInput
+          id="author"
+          value={author}
+          onChange={({ target }) => setAuthor(target.value)}
+          sx={{
+            borderRadius: '6px',
+            '& .MuiOutlinedInput-notchedOutline': {
+              borderRadius: '6px',
+            },
+          }}
+        />
+      </FormControl>
+      <FormControl variant="standard" sx={{ width: '380px' }} margin="normal">
+        <InputLabel htmlFor="url" sx={{ ml: 0.5 }}>
+          URL
+        </InputLabel>
+        <OutlinedInput
+          id="url"
+          value={url}
+          onChange={({ target }) => setUrl(target.value)}
+          sx={{
+            borderRadius: '6px',
+            '& .MuiOutlinedInput-notchedOutline': {
+              borderRadius: '6px',
+            },
+          }}
+        />
+      </FormControl>
+      <Button type="submit" variant="contained"  sx={{
+        borderRadius: '6px',
+        px: 3.5,
+        textTransform: 'none',
+        fontWeight: 600,
+      }}>
+        create
+      </Button>
+    </Box>
   )
 }
+
 export default BlogForm

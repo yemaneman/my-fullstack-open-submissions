@@ -1,46 +1,68 @@
-import { useState } from 'react'
-const Blog = ({ blog, deleteBlog,handleLike ,user}) => {
-  const [showDetails, setShowDetails] = useState(false)
-  const toggleDetails = () => {
-    setShowDetails((prev) => !prev)
-  }
-  const canDelete = blog.user && user && blog.user.username === user.username
-  // // console.log(blog.user)
-  // // console.log(user)
-  // // console.log(blog.user.username)
-  // // console.log(user.username)
-  return (
-    <div className="blog-card">
-      <div className="blog-content">
-        <div className="blog-header">
-          <span className="blog-title">{blog.title}</span>{' '}
-          <span className="blog-author">by {blog.author}</span>{' '}
-          <button onClick={toggleDetails} className="btn-toggle">
-            {showDetails ? 'hide' : 'show'}
-          </button>
-        </div>
+import {
+  Card,
+  CardContent,
+  Typography,
+  Button,
+  Box,
+} from '@mui/material'
 
-        {showDetails && (
-          <div className="blog-details">
-            <div className="blog-url">{blog.url}</div>
-            <div className="blog-likes">
-          Likes: {blog.likes}
-              <button onClick={handleLike}>like</button>
-            </div>
-            <div className="blog-likes">
-              {blog.author}
-            </div>
-            <div>
-              {
-                canDelete&&
-                <button onClick={() => deleteBlog(blog.id)} className="btn-delete">
-                  remove
-                </button>}
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
+const Blog = ({ blog, deleteBlog, handleLike, user }) => {
+  if (!blog) {
+    return null
+  }
+
+  const canDelete =
+    blog?.user?.username &&
+    user?.username &&
+    blog.user.username === user.username
+
+  return (
+    <Card elevation={2} sx={{ mb: 2, borderRadius: 2 }}>
+      <CardContent>
+        <Box sx={{ mb: 1.5 }}>
+          <Typography variant="h4" component="h2" fontWeight="bold" sx={{ mb: 0.5 }}>
+            {blog.title}
+          </Typography>
+          <Typography variant="h6" color="text.secondary" sx={{ color: '#383838' }}>
+      by {blog.author}
+          </Typography>
+        </Box>
+
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+          <Typography variant="body2" color="primary" sx={{ wordBreak: 'break-all',textDecoration: 'underline' }}>
+            {blog.url}
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            Added by {blog.user?.name || 'Unknown'}
+          </Typography>
+          <Typography variant="body2" gap={1} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            Likes: {blog.likes}
+            {user && (
+              <Button
+                onClick={handleLike}
+                variant="outlined"
+                color="primary"
+                size="small"
+                sx={{ textTransform: 'none' }}
+              >
+                like
+              </Button>
+            )}
+            {canDelete && (
+              <Button
+                onClick={() => deleteBlog(blog.id)}
+                variant="outlined"
+                color="error"
+                size="small"
+                sx={{ textTransform: 'none' }}
+              >
+                remove
+              </Button>
+            )}
+          </Typography>
+        </Box>
+      </CardContent>
+    </Card>
   )
 }
 

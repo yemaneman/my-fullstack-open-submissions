@@ -74,7 +74,6 @@ blogsRouter.delete('/:id', async (request, response, next) => {
 // PUT update a blog by ID
 blogsRouter.put('/:id', async (request, response, next) => {
   const body = request.body
-
   const blog = {
     title: body.title,
     author: body.author,

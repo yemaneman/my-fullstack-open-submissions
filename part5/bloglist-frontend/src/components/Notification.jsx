@@ -1,15 +1,15 @@
-const Notification=({ message,type }) => {
-  const className=type==='error'?'errorMessage':'notificationMessage'
+import { Alert } from '@mui/material'
+const Notification=({ notification }) => {
 
-  if(message===null){
+
+  if(notification===null){
     return null
   }
 
-
   return(
-    <div className={className}>
-      {message}
-    </div>
+    <Alert severity={notification.type|| 'info'} sx={{ mb: 2.5 }}>
+      {notification.text}
+    </Alert>
   )
 }
 export default Notification
