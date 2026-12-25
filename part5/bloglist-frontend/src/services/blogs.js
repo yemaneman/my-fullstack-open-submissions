@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const baseUrl = '/api/blogs'
+const baseUrl=`${import.meta.env.VITE_API_URL}/api/blogs`
 
 let token = null
 
