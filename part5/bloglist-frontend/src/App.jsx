@@ -2,9 +2,11 @@ import { useState, useEffect } from 'react'
 import Blog from './components/Blog'
 import blogService from './services/blogs'
 import loginService from './services/login'
+import userService from './services/users'
 import BlogList from './components/BlogList'
 import Notification from './components/Notification'
-import BlogForm from './components/blogForm'
+import BlogForm from './components/BlogForm'
+import UserForm from './components/UserForm'
 import {  Routes, Route, Link,useMatch,useNavigate } from 'react-router-dom'
 import { Container,AppBar,Toolbar, Button } from '@mui/material'
 import LoginForm from './components/LoginForm'
@@ -58,6 +60,27 @@ const App = () => {
       setTimeout(() => {
         setNotification(null)
       }, 5000)
+    }
+  }
+  const handleCreateUser = async (newUser) => {
+    try {
+      await userService.create(newUser)
+      setNotification({ text: `User ${newUser.username} created successfully`, type: 'success' })
+      setTimeout(() => {
+        setNotification(null)
+      }, 5000)
+      navigate('/login')
+      return true
+    } catch (exception) {
+      console.error('Failed to create user:', exception)
+      setNotification({
+        text: exception.response?.data?.error || 'Failed to create user',
+        type: 'error',
+      })
+      setTimeout(() => {
+        setNotification(null)
+      }, 5000)
+      return false
     }
   }
   const handleLikeOf = async (id) => {
@@ -144,9 +167,14 @@ const App = () => {
               Logout
             </Button>
           ) : (
-            <Button color="inherit" component={Link} to="/login" sx={style}>
-              Login
-            </Button>
+            <>
+              <Button color="inherit" component={Link} to="/login" sx={style}>
+                Login
+              </Button>
+              <Button color="inherit" component={Link} to="/users" sx={style}>
+                Sign up
+              </Button>
+            </>
           )}
         </Toolbar>
       </AppBar>
@@ -157,6 +185,7 @@ const App = () => {
           <BlogList  blogs={sortedBlogs}  />
         } />
         <Route path="/login" element={<LoginForm handleLogin={handleLogin} username={username} password={password} setUsername={setUsername} setPassword={setPassword} />} />
+        <Route path="/users" element={<UserForm createUser={handleCreateUser} />} />
         <Route path="/create" element={<BlogForm createBlog={createBlog} />} />
         <Route path="/blogs/:id" element={<Blog blog={blog} deleteBlog={deleteBlog} handleLike={() => handleLikeOf(blog.id)} user={user} />} />
       </Routes>
